@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Cadastro de Carros</title>
+</h:head>
+
+<h:body>
+
+    <h:form>
+        <h1>Cadastro de Carros</h1>
+
+        <p:panel header="Dados do veículo">
+
+            <p:messages />
+
+            <p:outputLabel value="Modelo:" for="modelo"/>
+            <p:inputText id="modelo"
+                         value="#{carroBean.carro.modelo}"
+                         required="true"/>
+
+            <br/><br/>
+
+            <p:outputLabel value="Valor:" for="valor"/>
+            <p:inputNumber id="valor"
+                           value="#{carroBean.carro.valor}"
+                           required="true"
+                           decimalPlaces="2"/>
+
+            <br/><br/>
+
+            <p:outputLabel value="Tipo:" for="tipo"/>
+            <p:selectOneMenu id="tipo"
+                             value="#{carroBean.carro.tipo}"
+                             required="true">
+                <f:selectItems value="#{carroBean.tipos}"/>
+            </p:selectOneMenu>
+
+            <br/><br/>
+
+            <p:commandButton value="Salvar"
+                             action="#{carroBean.salvar}"
+                             update="@form"/>
+
+        </p:panel>
+
+        <br/>
+
+        <p:panel header="Carros cadastrados">
+
+            <p:dataTable value="#{carroBean.carros}"
+                         var="carro">
+
+                <p:column headerText="Código">
+                    <h:outputText value="#{carro.codigo}"/>
+                </p:column>
+
+                <p:column headerText="Modelo">
+                    <h:outputText value="#{carro.modelo}"/>
+                </p:column>
+
+                <p:column headerText="Valor">
+                    <h:outputText value="#{carro.valor}"/>
+                </p:column>
+
+                <p:column headerText="Tipo">
+                    <h:outputText value="#{carro.tipo}"/>
+                </p:column>
+
+                <p:column headerText="Ações">
+                    <p:commandButton value="Excluir"
+                                     action="#{carroBean.excluir(carro.codigo)}"
+                                     update="@form"/>
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+    </h:form>
+
+</h:body>
+</html>
